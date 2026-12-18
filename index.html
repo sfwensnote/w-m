@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>陪你度过的漫长岁月</title>
+<meta name="description" content="2016.07 — 2026.11，关于我和你的十年。">
+<meta name="theme-color" content="#e3e7e5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='3' width='20' height='26' rx='1.5' fill='%23faf8ef' stroke='%2337586b' stroke-width='1.4'/%3E%3Cpath d='M11 22c3-6 7-6 10 0' fill='none' stroke='%23995837' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/serif-sc.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/display-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="book.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<div class="stage" id="stage">
+  <header class="bar">
+    <span class="bar-title" id="barTitle">陪你度过的漫长岁月</span>
+    <nav class="bar-actions">
+      <button class="txt-btn" id="btnToc" aria-haspopup="dialog" aria-controls="toc">目录</button>
+      <button class="txt-btn" id="btnFull" hidden>全屏</button>
+    </nav>
+  </header>
+
+  <main class="desk" id="desk" aria-label="书">
+    <div class="frame" id="frame">
+      <div class="edge edge-l" aria-hidden="true"></div>
+      <div class="edge edge-r" aria-hidden="true"></div>
+      <div class="shadow" aria-hidden="true"></div>
+      <div class="book" id="book"></div>
+    </div>
+    <button class="nav nav-prev" id="navPrev" aria-label="上一页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="nav nav-next" id="navNext" aria-label="下一页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <div class="cover-hint" id="coverHint">
+      <button class="txt-btn" id="btnOpen">翻开</button>
+      <button class="txt-btn" id="btnResume" hidden></button>
+    </div>
+  </main>
+
+  <footer class="thread-bar">
+    <div class="thread" id="thread" role="slider" tabindex="0" aria-label="时间线" aria-valuemin="1" aria-valuemax="133" aria-valuenow="1">
+      <div class="thread-line"></div>
+      <div class="thread-read" id="threadRead"></div>
+      <div class="thread-knots" id="knots"></div>
+      <div class="thread-years" id="years"></div>
+      <div class="thread-mark" id="mark"></div>
+      <div class="thread-tip" id="tip" aria-hidden="true"><i class="tip-date"></i><span class="tip-title"></span><b class="tip-page"></b></div>
+    </div>
+    <div class="folio" id="folio" aria-live="polite">封面</div>
+  </footer>
+</div>
+
+<aside class="toc" id="toc" role="dialog" aria-modal="true" aria-label="目录" hidden>
+  <div class="toc-sheet">
+    <div class="toc-head">
+      <h2>目录</h2>
+      <span class="toc-span">2016 — 2026</span>
+    </div>
+    <ol class="toc-list" id="tocList"></ol>
+    <button class="txt-btn toc-close" id="tocClose">关闭</button>
+  </div>
+</aside>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="照片" hidden>
+  <figure class="lb-fig">
+    <div class="lb-imgwrap"><img id="lbImg" alt=""></div>
+    <figcaption><span id="lbCap"></span><i id="lbPage"></i></figcaption>
+  </figure>
+  <button class="nav lb-prev" id="lbPrev" aria-label="上一张"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="nav lb-next" id="lbNext" aria-label="下一张"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button class="txt-btn lb-close" id="lbClose">关闭</button>
+  <span class="lb-count" id="lbCount"></span>
+</div>
+
+<noscript><p class="noscript">这本书需要启用 JavaScript 才能翻阅。</p></noscript>
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>
