@@ -1,4 +1,4 @@
-import { PageFlip } from '../vendor/page-flip.module.js';
+import { PageFlip } from '../vendor/page-flip.module.js?v=3';
 
 /* ------------------------------------------------------------------ setup */
 const qs = new URLSearchParams(location.search);
@@ -6,7 +6,7 @@ if (qs.has('still')) document.documentElement.classList.add('still');
 
 const $ = (id) => document.getElementById(id);
 const body = document.body;
-const book = await (await fetch('book.json')).json();
+const book = await (await fetch('book.json?v=3')).json();
 const N = book.pages.length;
 const RATIO = book.w / book.h;
 const KEY = 'wm-book-page';

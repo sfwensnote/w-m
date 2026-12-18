@@ -282,7 +282,8 @@ body.ready .frame { opacity: 1; transform: none; }
 /* ---------- small screens ---------- */
 @media (max-width: 720px) {
   :root { --bar-h: 48px; --foot-h: 84px; }
-  .nav-prev, .nav-next { display: none; }
+  .nav-prev, .nav-next { top: auto; bottom: 0; translate: 0; height: 40px; width: 52px; opacity: .8; }
+  .nav-prev { left: 6px; } .nav-next { right: 6px; }
   .bar-title { letter-spacing: .2em; }
   .folio { min-width: 0; font-size: 12px; }
   .folio i { display: none; }
